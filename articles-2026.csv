@@ -31,3 +31,4 @@ note,date,slug,title,doi
 30,2026-11-06,030-mlmd-graphite-sei-lithiation,Can reactive machine-learning dynamics explain how graphite lithiation changes the initial SEI?,10.1021/acsnano.6c13417
 31,2026-11-18,031-ml-lioh-lithium-oxygen,Can machine learning guide a four-electron pathway in lithium–oxygen batteries?,10.1038/s41467-026-79335-6
 32,2026-11-20,032-ml-tomography-graphite-silicon,Can machine-learning-assisted tomography reveal local electrochemical activity inside a composite electrode?,10.1038/s41565-026-02327-6
+33,2026-11-28,033-ai-pba-surface-reconstruction,Beyond Composition Screening: AI-Guided Discovery through Electrochemical Surface Reconstruction,10.1021/jacs.6c16261

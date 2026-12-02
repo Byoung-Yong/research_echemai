@@ -2,13 +2,13 @@
 
 Deployment-ready, English-only static website for selected 2026 electrochemistry + AI research.
 
-Updated through 24 November 2026.
+Updated through 2 December 2026.
 
 ## Included
 
-- 32 Research Notes
+- 33 Research Notes
 - Reverse-chronological archive by original paper publication date
-- Chronological note numbering by original paper publication date: oldest = 1, newest = 32
+- Chronological note numbering by original paper publication date: oldest = 1, newest = 33
 - Adjustable article reading width: Narrow / Standard / Wide
 - Source-verification notes for each article
 - Google-focused SEO metadata, Article/Breadcrumb structured data, internal related-note links, sitemap, robots.txt, and 404 page

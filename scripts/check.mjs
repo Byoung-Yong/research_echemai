@@ -101,7 +101,7 @@ for (const dir of articleDirs) {
   if (!text.includes(`Research Note ${n}`)) failures.push(`${dir}: Research Note number mismatch`);
   if (!/"@type"\s*:\s*"BlogPosting"/.test(text)) failures.push(`${dir}: missing BlogPosting structured data`);
   if (!/"@type"\s*:\s*"BreadcrumbList"/.test(text)) failures.push(`${dir}: missing BreadcrumbList structured data`);
-  const expectedPub = n >= 25 ? '2026-11-24' : n >= 19 ? '2026-10-01' : '2026-09-05';
+  const expectedPub = n === 33 ? '2026-12-02' : n >= 25 ? '2026-11-24' : n >= 19 ? '2026-10-01' : '2026-09-05';
   if (!new RegExp('"datePublished"\\s*:\\s*"' + expectedPub + '"').test(text)) failures.push(`${dir}: Research Note publication date mismatch`);
   const relatedCount = (text.match(/class=["']related-number["']/g) || []).length;
   if (relatedCount !== 3) failures.push(`${dir}: expected 3 related notes, found ${relatedCount}`);
@@ -113,10 +113,10 @@ const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => 
 if (locs.length !== rows.length + 1 || lastmods.length !== locs.length) failures.push('sitemap URL/date count does not match archive');
 const expectedLocs = ['https://research.echemai.com/', ...[...rows].sort((a,b) => b.date.localeCompare(a.date) || b.n-a.n).map(row => 'https://research.echemai.com/article/' + row.slug + '/')];
 if (JSON.stringify(locs) !== JSON.stringify(expectedLocs)) failures.push('sitemap URLs do not match archive order');
-if (lastmods[0] !== '2026-11-24') failures.push('homepage sitemap lastmod must be 2026-11-24');
+if (lastmods[0] !== '2026-12-02') failures.push('homepage sitemap lastmod must be 2026-12-02');
 for (let i=1; i<locs.length; i++) {
   const row = rows.find(row => locs[i] === 'https://research.echemai.com/article/' + row.slug + '/');
-  const date = row && (row.n >= 25 ? '2026-11-24' : row.n >= 19 ? '2026-10-01' : '2026-09-05');
+  const date = row && (row.n === 33 ? '2026-12-02' : row.n >= 25 ? '2026-11-24' : row.n >= 19 ? '2026-10-01' : '2026-09-05');
   if (!date || lastmods[i] !== date) failures.push('sitemap lastmod mismatch: ' + locs[i]);
 }
 
